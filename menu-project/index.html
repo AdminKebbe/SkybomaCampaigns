@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Sky Boma Gazette · Menu Project</title>
+<title>The Sky Boma Gazette · Menu Project</title><meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Bebas+Neue&family=Montserrat:wght@400;600;800&family=Cormorant+Garamond:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -18,7 +18,8 @@ section{padding:42px 0 10px;border-bottom:2px solid #1d140c}
 h2{display:inline-block;background:#6b1e1a;color:#f4ecdc;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:clamp(32px,5vw,48px);line-height:1;padding:8px 22px 2px;margin:0 0 8px;clip-path:polygon(0 0,100% 0,97% 100%,0 100%)}
 h3{font-family:"Playfair Display",serif;font-size:24px;margin:18px 0 6px}
 p.lead{max-width:760px;margin:6px 0 18px}
-img{display:block;width:100%;height:auto}
+img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none;pointer-events:none}
+body{-webkit-user-select:none;user-select:none}
 .fig{background:#f4eedf;border:2px solid #1d140c;padding:10px;box-shadow:5px 5px 0 rgba(29,20,12,.18)}
 .fig figcaption{font-size:14px;margin-top:8px}
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
@@ -59,7 +60,6 @@ footer{padding:30px 0 50px;text-align:center;font-size:14px}
 
 
 <section id="menu"><h2>Print menu · landscape</h2><p class="lead">For printing: one A3 sheet folded into four landscape A4 pages. The client's current menu, all dishes and prices, laid out across four landscape pages with her own illustrations.</p>
-<a class="btn" href="Sky_Boma_Gazette_Menu.pdf">Download the menu PDF</a>
 <div class="g2" style="margin-top:18px">
 <figure class="fig"><img src="img/menu_p1.jpg" alt="Menu page 1" loading="lazy"><figcaption><b>Page 1 · Front.</b> Masthead with “Where fire meets the horizon” and “Read all about it!”, Slurp &amp; Crunch, In the Meantime.</figcaption></figure>
 <figure class="fig"><img src="img/menu_p2.jpg" alt="Menu page 2" loading="lazy"><figcaption><b>Page 2.</b> From Our Kitchen, The Main Event.</figcaption></figure>
@@ -68,7 +68,6 @@ footer{padding:30px 0 50px;text-align:center;font-size:14px}
 <h3>Still to confirm with the client</h3><p>Garage Pies (BD 12.000 or BD 4.5) · Cape Malay Chicken Curry (BD 4.480) · Braai Slaai (BD 3.500 or BD 4) · high-resolution original illustration files for print.</p></section>
 
 <section id="digital"><h2>Digital menu · portrait</h2><p class="lead">For phones: one portrait page opened by the QR code on every table, with quick-jump buttons for each section. Same menu, same newspaper look.</p>
-<a class="btn" href="../menu/">Open the digital menu</a>
 <div class="g3" style="margin-top:18px"><figure class="fig"><img src="img/digital_1.jpg" alt="Digital menu, top of page" loading="lazy"></figure><figure class="fig"><img src="img/digital_2.jpg" alt="Digital menu, mains" loading="lazy"></figure><figure class="fig"><img src="img/digital_3.jpg" alt="Digital menu, weekly specials" loading="lazy"></figure></div></section>
 
 <section id="art"><h2>Illustrations</h2><p class="lead">Drawings taken from the client's concepts, numbered so she can choose which ones to use.</p>
@@ -98,7 +97,8 @@ footer{padding:30px 0 50px;text-align:center;font-size:14px}
 <script>
 {const e=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const F=[["01_Whats_On","What's On"],["02_Ladies_Night","Ladies Night"],["03_Happy_Hours","Happy Hours"],["04_Drunch","Drunch"],["05_Warriors_NYE","Warriors NYE"]];
-const fig=(k,n,s)=>`<figure class="fig"><a href="img/fl_${k}_${s}.jpg"><img src="img/fl_${k}_${s}.jpg" alt="${e(n)} ${s}" loading="lazy"></a><figcaption>${e(n)}</figcaption></figure>`;
+const fig=(k,n,s)=>`<figure class="fig"><img src="img/fl_${k}_${s}.jpg" alt="${e(n)} ${s}" loading="lazy"><figcaption>${e(n)}</figcaption></figure>`;
 document.getElementById('fp').innerHTML=F.map(([k,n])=>fig(k,n,'Post')).join('');
 document.getElementById('fs').innerHTML=F.map(([k,n])=>fig(k,n,'Story')).join('');}
+document.addEventListener('contextmenu',ev=>ev.preventDefault());document.addEventListener('dragstart',ev=>ev.preventDefault());
 </script></body></html>
